@@ -4,8 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
 </head>
 <body>
+<canvas id="trainee"></canvas>
 
           
 
@@ -18,18 +22,26 @@
               
    
 
+<nav class="navbar" aria-label="Navigation principale">
+    <a class="nav-logo" href="#accueil" aria-label="Retour à l'accueil">W<span class="colorPOINT">.</span></a>
+    <button class="nav-burger" type="button" aria-expanded="false" aria-controls="nav-liens" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-liens" id="nav-liens">
+        <li><a href="#accueil" aria-current="page">Accueil</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
 <section class="site-main">
 
     
-<section class="accueil">
+<section class="accueil" id="accueil">
 
 <link rel="stylesheet" href=style.css></head>
-<nav class="navbar">
-    <button>Accueil</button>
-    <button>À propos</button>
-    <button>Projets</button>
-    <button>Contact</button>
-</nav>
 <div class="texte">Salut moi c'est <br><span class="colorwen">Wensley.</span></div>
 <div class="texte2">Étudiant en BTS SIO - MyDigitalschool</div>
 <div class="texte3">Portfolio · BTS SIO 2026</div>
@@ -48,11 +60,11 @@
 
 
 
-<section class="apropos">
+<section class="apropos" id="apropos">
 
     <div class="titreapropos">
         <h2>À propos</h2>
-        <h3>Curieux, rigoureux <br> et passionné par les <br> nouvelles <br> technologies.</h3>
+        <h3>Curieux, rigoureux et passionné par les nouvelles technologies.</h3>
     </div>
 
     <div class="descriptionapropos">
@@ -70,52 +82,458 @@
 
 
 
-<section class="competences">
+<section class="competences" id="competences">
 
     <h2>Compétences</h2>
+    <p class="competences-sous">Fais glisser les cartes ←  →</p>
 
-    <div class="grillecompetences">
+    <div class="deck-zone">
+        <button class="deck-fleche" id="deckPrev" aria-label="Carte précédente">←</button>
 
-        <div class="cartecompetence">
-            <div class="icone html"><img src="html-logo.png" alt="HTML"></div>
-            <div class="info">
+        <div class="deck" id="deck">
+            <div class="carte c-html">
+                <img src="html-logo.png" alt="HTML" draggable="false">
                 <h3>HTML</h3>
                 <p>Structure des pages</p>
-            </div>   
-        </div>
-
-        <div class="cartecompetence">
-            <div class="icone css"><img src="css-logo.png" alt="CSS"></div>
-            <div class="info">
+            </div>
+            <div class="carte c-css">
+                <img src="css-logo.png" alt="CSS" draggable="false">
                 <h3>CSS</h3>
                 <p>Mise en forme responsive</p>
             </div>
-        </div>
-
-        <div class="cartecompetence">
-            <div class="icone js"><img src="javascript-logo.png" alt="JavaScript"></div>
-            <div class="info">
+            <div class="carte c-js">
+                <img src="javascript-logo.png" alt="JavaScript" draggable="false">
                 <h3>JavaScript</h3>
                 <p>Interactions web</p>
+                <span class="statut">● En cours</span>
             </div>
-            <span class="statut">● En cours</span>
-        </div>
-
-        <div class="cartecompetence">
-            <div class="icone vscode"><img src="visualstudio-logo.png" alt="Visual Studio Code"></div>
-            <div class="info">
+            <div class="carte c-vscode">
+                <img src="visualstudio-logo.png" alt="Visual Studio Code" draggable="false">
                 <h3>Visual Studio Code</h3>
                 <p>Environnement de travail</p>
-            </div> 
+            </div>
+        </div>
+
+        <button class="deck-fleche" id="deckNext" aria-label="Carte suivante">→</button>
+    </div>
+</section>
+
+<section class="projets" id="projets">
+    <h2>Projets</h2>
+
+    <div class="dossiers">
+        <div class="dossier" tabindex="0" role="button" aria-label="Projet 01, à venir. Ouvrir le dossier">
+            <div class="dossier-scene">
+                <div class="dossier-fond"></div>
+                <div class="pcarte c1"><i class="p-img"></i><b></b><b class="court"></b></div>
+                <div class="pcarte c2"><b class="titre"></b><b></b><b></b><b class="court"></b><i class="barre"></i></div>
+                <div class="pcarte c3"><i class="rond"></i><i class="barre"></i></div>
+                <div class="dossier-devant"></div>
+            </div>
+            <h3>Projet 01</h3>
+            <p>À venir</p>
+        </div>
+
+        <div class="dossier" tabindex="0" role="button" aria-label="Projet 02, à venir. Ouvrir le dossier">
+            <div class="dossier-scene">
+                <div class="dossier-fond"></div>
+                <div class="pcarte c1"><i class="p-img"></i><b></b><b class="court"></b></div>
+                <div class="pcarte c2"><b class="titre"></b><b></b><b></b><b class="court"></b><i class="barre"></i></div>
+                <div class="pcarte c3"><i class="rond"></i><i class="barre"></i></div>
+                <div class="dossier-devant"></div>
+            </div>
+            <h3>Projet 02</h3>
+            <p>À venir</p>
+        </div>
+
+        <div class="dossier" tabindex="0" role="button" aria-label="Projet 03, à venir. Ouvrir le dossier">
+            <div class="dossier-scene">
+                <div class="dossier-fond"></div>
+                <div class="pcarte c1"><i class="p-img"></i><b></b><b class="court"></b></div>
+                <div class="pcarte c2"><b class="titre"></b><b></b><b></b><b class="court"></b><i class="barre"></i></div>
+                <div class="pcarte c3"><i class="rond"></i><i class="barre"></i></div>
+                <div class="dossier-devant"></div>
+            </div>
+            <h3>Projet 03</h3>
+            <p>À venir</p>
         </div>
     </div>
 </section>
 
-<section class="projets"></section>
+<section class="contact" id="contact">
+    <h2>Contact</h2>
+
+    <div class="ticket-zone">
+        <div class="ticket" id="ticket">
+            <div class="ticket-haut"><span>CONTACT · PORTFOLIO</span><span>N° 0001</span></div>
+
+            <h3 class="ticket-nom">Wensley<span class="colorPOINT">.</span></h3>
+            <p class="ticket-sous">Étudiant en BTS SIO — MyDigital School</p>
+
+            <div class="foil"><span>contact · 01</span></div>
+
+            <div class="ticket-infos">
+                <div><small>Email</small><b>À venir</b></div>
+                <div><small>Téléphone</small><b>À venir</b></div>
+                <div><small>LinkedIn</small><b>À venir</b></div>
+                <div><small>GitHub</small><b>À venir</b></div>
+            </div>
+
+            <div class="ticket-coupe"></div>
+
+            <div class="ticket-bas">
+                <div class="qr"><svg viewBox="0 0 100 100" shape-rendering="crispEdges" fill="#161616" aria-hidden="true"><rect x="0" y="0" width="4" height="4"/><rect x="4" y="0" width="4" height="4"/><rect x="8" y="0" width="4" height="4"/><rect x="12" y="0" width="4" height="4"/><rect x="16" y="0" width="4" height="4"/><rect x="20" y="0" width="4" height="4"/><rect x="24" y="0" width="4" height="4"/><rect x="32" y="0" width="4" height="4"/><rect x="36" y="0" width="4" height="4"/><rect x="44" y="0" width="4" height="4"/><rect x="52" y="0" width="4" height="4"/><rect x="56" y="0" width="4" height="4"/><rect x="64" y="0" width="4" height="4"/><rect x="72" y="0" width="4" height="4"/><rect x="76" y="0" width="4" height="4"/><rect x="80" y="0" width="4" height="4"/><rect x="84" y="0" width="4" height="4"/><rect x="88" y="0" width="4" height="4"/><rect x="92" y="0" width="4" height="4"/><rect x="96" y="0" width="4" height="4"/><rect x="0" y="4" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="32" y="4" width="4" height="4"/><rect x="36" y="4" width="4" height="4"/><rect x="40" y="4" width="4" height="4"/><rect x="44" y="4" width="4" height="4"/><rect x="52" y="4" width="4" height="4"/><rect x="56" y="4" width="4" height="4"/><rect x="72" y="4" width="4" height="4"/><rect x="96" y="4" width="4" height="4"/><rect x="0" y="8" width="4" height="4"/><rect x="8" y="8" width="4" height="4"/><rect x="12" y="8" width="4" height="4"/><rect x="16" y="8" width="4" height="4"/><rect x="24" y="8" width="4" height="4"/><rect x="36" y="8" width="4" height="4"/><rect x="44" y="8" width="4" height="4"/><rect x="52" y="8" width="4" height="4"/><rect x="56" y="8" width="4" height="4"/><rect x="60" y="8" width="4" height="4"/><rect x="64" y="8" width="4" height="4"/><rect x="72" y="8" width="4" height="4"/><rect x="80" y="8" width="4" height="4"/><rect x="84" y="8" width="4" height="4"/><rect x="88" y="8" width="4" height="4"/><rect x="96" y="8" width="4" height="4"/><rect x="0" y="12" width="4" height="4"/><rect x="8" y="12" width="4" height="4"/><rect x="12" y="12" width="4" height="4"/><rect x="16" y="12" width="4" height="4"/><rect x="24" y="12" width="4" height="4"/><rect x="36" y="12" width="4" height="4"/><rect x="48" y="12" width="4" height="4"/><rect x="56" y="12" width="4" height="4"/><rect x="60" y="12" width="4" height="4"/><rect x="64" y="12" width="4" height="4"/><rect x="72" y="12" width="4" height="4"/><rect x="80" y="12" width="4" height="4"/><rect x="84" y="12" width="4" height="4"/><rect x="88" y="12" width="4" height="4"/><rect x="96" y="12" width="4" height="4"/><rect x="0" y="16" width="4" height="4"/><rect x="8" y="16" width="4" height="4"/><rect x="12" y="16" width="4" height="4"/><rect x="16" y="16" width="4" height="4"/><rect x="24" y="16" width="4" height="4"/><rect x="36" y="16" width="4" height="4"/><rect x="40" y="16" width="4" height="4"/><rect x="48" y="16" width="4" height="4"/><rect x="52" y="16" width="4" height="4"/><rect x="64" y="16" width="4" height="4"/><rect x="72" y="16" width="4" height="4"/><rect x="80" y="16" width="4" height="4"/><rect x="84" y="16" width="4" height="4"/><rect x="88" y="16" width="4" height="4"/><rect x="96" y="16" width="4" height="4"/><rect x="0" y="20" width="4" height="4"/><rect x="24" y="20" width="4" height="4"/><rect x="48" y="20" width="4" height="4"/><rect x="56" y="20" width="4" height="4"/><rect x="60" y="20" width="4" height="4"/><rect x="72" y="20" width="4" height="4"/><rect x="96" y="20" width="4" height="4"/><rect x="0" y="24" width="4" height="4"/><rect x="4" y="24" width="4" height="4"/><rect x="8" y="24" width="4" height="4"/><rect x="12" y="24" width="4" height="4"/><rect x="16" y="24" width="4" height="4"/><rect x="20" y="24" width="4" height="4"/><rect x="24" y="24" width="4" height="4"/><rect x="32" y="24" width="4" height="4"/><rect x="40" y="24" width="4" height="4"/><rect x="48" y="24" width="4" height="4"/><rect x="56" y="24" width="4" height="4"/><rect x="64" y="24" width="4" height="4"/><rect x="72" y="24" width="4" height="4"/><rect x="76" y="24" width="4" height="4"/><rect x="80" y="24" width="4" height="4"/><rect x="84" y="24" width="4" height="4"/><rect x="88" y="24" width="4" height="4"/><rect x="92" y="24" width="4" height="4"/><rect x="96" y="24" width="4" height="4"/><rect x="32" y="28" width="4" height="4"/><rect x="36" y="28" width="4" height="4"/><rect x="40" y="28" width="4" height="4"/><rect x="60" y="28" width="4" height="4"/><rect x="8" y="32" width="4" height="4"/><rect x="20" y="32" width="4" height="4"/><rect x="24" y="32" width="4" height="4"/><rect x="32" y="32" width="4" height="4"/><rect x="52" y="32" width="4" height="4"/><rect x="56" y="32" width="4" height="4"/><rect x="64" y="32" width="4" height="4"/><rect x="68" y="32" width="4" height="4"/><rect x="72" y="32" width="4" height="4"/><rect x="76" y="32" width="4" height="4"/><rect x="80" y="32" width="4" height="4"/><rect x="88" y="32" width="4" height="4"/><rect x="92" y="32" width="4" height="4"/><rect x="96" y="32" width="4" height="4"/><rect x="4" y="36" width="4" height="4"/><rect x="8" y="36" width="4" height="4"/><rect x="32" y="36" width="4" height="4"/><rect x="36" y="36" width="4" height="4"/><rect x="40" y="36" width="4" height="4"/><rect x="52" y="36" width="4" height="4"/><rect x="56" y="36" width="4" height="4"/><rect x="60" y="36" width="4" height="4"/><rect x="64" y="36" width="4" height="4"/><rect x="68" y="36" width="4" height="4"/><rect x="76" y="36" width="4" height="4"/><rect x="80" y="36" width="4" height="4"/><rect x="84" y="36" width="4" height="4"/><rect x="88" y="36" width="4" height="4"/><rect x="16" y="40" width="4" height="4"/><rect x="24" y="40" width="4" height="4"/><rect x="40" y="40" width="4" height="4"/><rect x="44" y="40" width="4" height="4"/><rect x="48" y="40" width="4" height="4"/><rect x="56" y="40" width="4" height="4"/><rect x="60" y="40" width="4" height="4"/><rect x="64" y="40" width="4" height="4"/><rect x="68" y="40" width="4" height="4"/><rect x="72" y="40" width="4" height="4"/><rect x="76" y="40" width="4" height="4"/><rect x="80" y="40" width="4" height="4"/><rect x="84" y="40" width="4" height="4"/><rect x="88" y="40" width="4" height="4"/><rect x="92" y="40" width="4" height="4"/><rect x="96" y="40" width="4" height="4"/><rect x="8" y="44" width="4" height="4"/><rect x="12" y="44" width="4" height="4"/><rect x="16" y="44" width="4" height="4"/><rect x="20" y="44" width="4" height="4"/><rect x="28" y="44" width="4" height="4"/><rect x="40" y="44" width="4" height="4"/><rect x="44" y="44" width="4" height="4"/><rect x="48" y="44" width="4" height="4"/><rect x="52" y="44" width="4" height="4"/><rect x="56" y="44" width="4" height="4"/><rect x="60" y="44" width="4" height="4"/><rect x="68" y="44" width="4" height="4"/><rect x="72" y="44" width="4" height="4"/><rect x="84" y="44" width="4" height="4"/><rect x="92" y="44" width="4" height="4"/><rect x="12" y="48" width="4" height="4"/><rect x="16" y="48" width="4" height="4"/><rect x="20" y="48" width="4" height="4"/><rect x="24" y="48" width="4" height="4"/><rect x="40" y="48" width="4" height="4"/><rect x="44" y="48" width="4" height="4"/><rect x="72" y="48" width="4" height="4"/><rect x="80" y="48" width="4" height="4"/><rect x="84" y="48" width="4" height="4"/><rect x="88" y="48" width="4" height="4"/><rect x="92" y="48" width="4" height="4"/><rect x="96" y="48" width="4" height="4"/><rect x="8" y="52" width="4" height="4"/><rect x="28" y="52" width="4" height="4"/><rect x="32" y="52" width="4" height="4"/><rect x="36" y="52" width="4" height="4"/><rect x="40" y="52" width="4" height="4"/><rect x="44" y="52" width="4" height="4"/><rect x="60" y="52" width="4" height="4"/><rect x="72" y="52" width="4" height="4"/><rect x="92" y="52" width="4" height="4"/><rect x="96" y="52" width="4" height="4"/><rect x="4" y="56" width="4" height="4"/><rect x="16" y="56" width="4" height="4"/><rect x="20" y="56" width="4" height="4"/><rect x="24" y="56" width="4" height="4"/><rect x="36" y="56" width="4" height="4"/><rect x="40" y="56" width="4" height="4"/><rect x="44" y="56" width="4" height="4"/><rect x="56" y="56" width="4" height="4"/><rect x="72" y="56" width="4" height="4"/><rect x="80" y="56" width="4" height="4"/><rect x="84" y="56" width="4" height="4"/><rect x="4" y="60" width="4" height="4"/><rect x="16" y="60" width="4" height="4"/><rect x="20" y="60" width="4" height="4"/><rect x="28" y="60" width="4" height="4"/><rect x="32" y="60" width="4" height="4"/><rect x="40" y="60" width="4" height="4"/><rect x="44" y="60" width="4" height="4"/><rect x="48" y="60" width="4" height="4"/><rect x="56" y="60" width="4" height="4"/><rect x="60" y="60" width="4" height="4"/><rect x="72" y="60" width="4" height="4"/><rect x="92" y="60" width="4" height="4"/><rect x="96" y="60" width="4" height="4"/><rect x="0" y="64" width="4" height="4"/><rect x="4" y="64" width="4" height="4"/><rect x="12" y="64" width="4" height="4"/><rect x="16" y="64" width="4" height="4"/><rect x="24" y="64" width="4" height="4"/><rect x="32" y="64" width="4" height="4"/><rect x="48" y="64" width="4" height="4"/><rect x="56" y="64" width="4" height="4"/><rect x="60" y="64" width="4" height="4"/><rect x="64" y="64" width="4" height="4"/><rect x="68" y="64" width="4" height="4"/><rect x="72" y="64" width="4" height="4"/><rect x="76" y="64" width="4" height="4"/><rect x="80" y="64" width="4" height="4"/><rect x="36" y="68" width="4" height="4"/><rect x="56" y="68" width="4" height="4"/><rect x="64" y="68" width="4" height="4"/><rect x="80" y="68" width="4" height="4"/><rect x="84" y="68" width="4" height="4"/><rect x="0" y="72" width="4" height="4"/><rect x="4" y="72" width="4" height="4"/><rect x="8" y="72" width="4" height="4"/><rect x="12" y="72" width="4" height="4"/><rect x="16" y="72" width="4" height="4"/><rect x="20" y="72" width="4" height="4"/><rect x="24" y="72" width="4" height="4"/><rect x="36" y="72" width="4" height="4"/><rect x="52" y="72" width="4" height="4"/><rect x="56" y="72" width="4" height="4"/><rect x="60" y="72" width="4" height="4"/><rect x="64" y="72" width="4" height="4"/><rect x="72" y="72" width="4" height="4"/><rect x="80" y="72" width="4" height="4"/><rect x="84" y="72" width="4" height="4"/><rect x="88" y="72" width="4" height="4"/><rect x="92" y="72" width="4" height="4"/><rect x="0" y="76" width="4" height="4"/><rect x="24" y="76" width="4" height="4"/><rect x="40" y="76" width="4" height="4"/><rect x="52" y="76" width="4" height="4"/><rect x="64" y="76" width="4" height="4"/><rect x="80" y="76" width="4" height="4"/><rect x="84" y="76" width="4" height="4"/><rect x="92" y="76" width="4" height="4"/><rect x="96" y="76" width="4" height="4"/><rect x="0" y="80" width="4" height="4"/><rect x="8" y="80" width="4" height="4"/><rect x="12" y="80" width="4" height="4"/><rect x="16" y="80" width="4" height="4"/><rect x="24" y="80" width="4" height="4"/><rect x="40" y="80" width="4" height="4"/><rect x="44" y="80" width="4" height="4"/><rect x="52" y="80" width="4" height="4"/><rect x="56" y="80" width="4" height="4"/><rect x="60" y="80" width="4" height="4"/><rect x="64" y="80" width="4" height="4"/><rect x="68" y="80" width="4" height="4"/><rect x="72" y="80" width="4" height="4"/><rect x="76" y="80" width="4" height="4"/><rect x="80" y="80" width="4" height="4"/><rect x="88" y="80" width="4" height="4"/><rect x="96" y="80" width="4" height="4"/><rect x="0" y="84" width="4" height="4"/><rect x="8" y="84" width="4" height="4"/><rect x="12" y="84" width="4" height="4"/><rect x="16" y="84" width="4" height="4"/><rect x="24" y="84" width="4" height="4"/><rect x="32" y="84" width="4" height="4"/><rect x="36" y="84" width="4" height="4"/><rect x="48" y="84" width="4" height="4"/><rect x="64" y="84" width="4" height="4"/><rect x="68" y="84" width="4" height="4"/><rect x="72" y="84" width="4" height="4"/><rect x="80" y="84" width="4" height="4"/><rect x="84" y="84" width="4" height="4"/><rect x="88" y="84" width="4" height="4"/><rect x="0" y="88" width="4" height="4"/><rect x="8" y="88" width="4" height="4"/><rect x="12" y="88" width="4" height="4"/><rect x="16" y="88" width="4" height="4"/><rect x="24" y="88" width="4" height="4"/><rect x="32" y="88" width="4" height="4"/><rect x="36" y="88" width="4" height="4"/><rect x="52" y="88" width="4" height="4"/><rect x="56" y="88" width="4" height="4"/><rect x="64" y="88" width="4" height="4"/><rect x="68" y="88" width="4" height="4"/><rect x="84" y="88" width="4" height="4"/><rect x="92" y="88" width="4" height="4"/><rect x="0" y="92" width="4" height="4"/><rect x="24" y="92" width="4" height="4"/><rect x="32" y="92" width="4" height="4"/><rect x="36" y="92" width="4" height="4"/><rect x="48" y="92" width="4" height="4"/><rect x="52" y="92" width="4" height="4"/><rect x="60" y="92" width="4" height="4"/><rect x="64" y="92" width="4" height="4"/><rect x="68" y="92" width="4" height="4"/><rect x="72" y="92" width="4" height="4"/><rect x="76" y="92" width="4" height="4"/><rect x="80" y="92" width="4" height="4"/><rect x="84" y="92" width="4" height="4"/><rect x="92" y="92" width="4" height="4"/><rect x="0" y="96" width="4" height="4"/><rect x="4" y="96" width="4" height="4"/><rect x="8" y="96" width="4" height="4"/><rect x="12" y="96" width="4" height="4"/><rect x="16" y="96" width="4" height="4"/><rect x="20" y="96" width="4" height="4"/><rect x="24" y="96" width="4" height="4"/><rect x="32" y="96" width="4" height="4"/><rect x="36" y="96" width="4" height="4"/><rect x="40" y="96" width="4" height="4"/><rect x="44" y="96" width="4" height="4"/><rect x="48" y="96" width="4" height="4"/><rect x="60" y="96" width="4" height="4"/><rect x="64" y="96" width="4" height="4"/><rect x="72" y="96" width="4" height="4"/><rect x="80" y="96" width="4" height="4"/><rect x="84" y="96" width="4" height="4"/><rect x="92" y="96" width="4" height="4"/></svg></div>
+                <div class="ticket-scan">
+                    <small>Scanne-moi</small>
+                    <p>Ce code mènera bientôt vers mes infos.</p>
+                    <em>● bientôt</em>
+                </div>
+                <div class="sceau" aria-hidden="true">
+                    <svg viewBox="0 0 100 100">
+                        <defs><path id="cercle-sceau" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+                        <g class="sceau-texte">
+                            <text font-size="9"><textPath href="#cercle-sceau" textLength="236" lengthAdjust="spacing">CONTACT · PORTFOLIO · WENSLEY · </textPath></text>
+                        </g>
+                        <text x="50" y="62" text-anchor="middle" font-size="30">★</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <p class="ticket-note">Incline la carte — la lumière suit ta souris</p>
+    </div>
+</section>
+
+<div class="curseur-contact" aria-hidden="true"></div>
 
 
 
 </section>
+
+
+<script>
+const deck = document.getElementById('deck');
+const cartes = [...deck.querySelectorAll('.carte')];
+let ordre = cartes.map((_, i) => i);
+
+function placer() {
+    ordre.forEach((idx, pos) => {
+        const c = cartes[idx];
+        const p = Math.min(pos, 4);
+        const angle = pos === 0 ? 0 : (pos % 2 ? 3 : -3) * (1 + p * 0.3);
+        c.style.transition = 'transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s';
+        c.style.zIndex = cartes.length - pos;
+        c.style.opacity = pos > 3 ? 0 : 1;
+        c.style.transform = `translateY(${-p * 16}px) rotate(${angle}deg) scale(${1 - p * 0.04})`;
+        c.style.pointerEvents = pos === 0 ? 'auto' : 'none';
+        c.classList.toggle('actif', pos === 0);
+    });
+}
+
+function envoyerAuFond(dir) {
+    const idx = ordre[0];
+    const c = cartes[idx];
+    c.style.transition = 'transform .35s ease-in, opacity .35s';
+    c.style.transform = `translateX(${dir * 520}px) rotate(${dir * 25}deg)`;
+    c.style.opacity = 0;
+    setTimeout(() => {
+        ordre.push(ordre.shift());
+        placer();
+    }, 300);
+}
+
+function ramenerDuFond() {
+    ordre.unshift(ordre.pop());
+    const c = cartes[ordre[0]];
+    c.style.transition = 'none';
+    c.style.transform = 'translateX(-520px) rotate(-25deg)';
+    c.style.opacity = 0;
+    requestAnimationFrame(() => requestAnimationFrame(placer));
+}
+
+let startX = 0, dx = 0, drag = false;
+
+deck.addEventListener('pointerdown', e => {
+    const c = cartes[ordre[0]];
+    if (!c.contains(e.target)) return;
+    drag = true; startX = e.clientX; dx = 0;
+    c.style.transition = 'none';
+    c.setPointerCapture(e.pointerId);
+});
+
+deck.addEventListener('pointermove', e => {
+    if (!drag) return;
+    dx = e.clientX - startX;
+    cartes[ordre[0]].style.transform = `translateX(${dx}px) rotate(${dx / 15}deg)`;
+});
+
+function finDrag() {
+    if (!drag) return;
+    drag = false;
+    if (Math.abs(dx) > 90) envoyerAuFond(dx > 0 ? 1 : -1);
+    else placer();
+}
+deck.addEventListener('pointerup', finDrag);
+deck.addEventListener('pointercancel', finDrag);
+
+document.getElementById('deckNext').addEventListener('click', () => envoyerAuFond(1));
+document.getElementById('deckPrev').addEventListener('click', ramenerDuFond);
+
+placer();
+
+// Traînée lumineuse derrière la souris
+(function () {
+    const cv = document.getElementById('trainee');
+    const ctx = cv.getContext('2d');
+    let pts = [];
+    const DUREE = 450;
+
+    function taille() {
+        const d = window.devicePixelRatio || 1;
+        cv.width = innerWidth * d;
+        cv.height = innerHeight * d;
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    taille();
+    addEventListener('resize', taille);
+
+    addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+    });
+
+    function dessiner(now) {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        pts = pts.filter(p => now - p.t < DUREE);
+        ctx.lineCap = 'round';
+        ctx.shadowColor = '#dce6a8';
+        ctx.shadowBlur = 18;
+        for (let i = 1; i < pts.length; i++) {
+            const vie = 1 - (now - pts[i].t) / DUREE;
+            ctx.strokeStyle = `rgba(220, 230, 168, ${vie * 0.9})`;
+            ctx.lineWidth = 1 + vie * 5;
+            ctx.beginPath();
+            ctx.moveTo(pts[i - 1].x, pts[i - 1].y);
+            ctx.lineTo(pts[i].x, pts[i].y);
+            ctx.stroke();
+        }
+        requestAnimationFrame(dessiner);
+    }
+    requestAnimationFrame(dessiner);
+})();
+
+// Barre de navigation : menu mobile + lien actif
+(function () {
+    const nav = document.querySelector('.navbar');
+    const burger = nav.querySelector('.nav-burger');
+    const liens = document.getElementById('nav-liens');
+
+    function ouvrir(o) {
+        liens.classList.toggle('ouvert', o);
+        burger.setAttribute('aria-expanded', o);
+        burger.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu');
+    }
+
+    burger.addEventListener('click', () => ouvrir(burger.getAttribute('aria-expanded') !== 'true'));
+    liens.addEventListener('click', e => { if (e.target.closest('a')) ouvrir(false); });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && liens.classList.contains('ouvert')) { ouvrir(false); burger.focus(); }
+    });
+    document.addEventListener('click', e => { if (!nav.contains(e.target)) ouvrir(false); });
+    matchMedia('(min-width: 801px)').addEventListener('change', () => ouvrir(false));
+
+    const lienParId = new Map([...liens.querySelectorAll('a')].map(a => [a.getAttribute('href').slice(1), a]));
+    const sections = [...lienParId.keys()].map(id => document.getElementById(id));
+    let verrou = false;
+    let minuteur;
+
+    function activer(id) {
+        lienParId.forEach((a, k) => {
+            if (k === id) a.setAttribute('aria-current', 'page');
+            else a.removeAttribute('aria-current');
+        });
+    }
+
+    // Section active = la dernière dont le haut a passé 35 % de la hauteur de l'écran
+    function majActif() {
+        if (verrou) return;
+        const ligne = innerHeight * 0.35;
+        let actif = sections[0];
+        sections.forEach(s => { if (s.getBoundingClientRect().top <= ligne) actif = s; });
+        // tout en bas de la page, la dernière section est celle qui est affichée
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actif = sections[sections.length - 1];
+        activer(actif.id);
+    }
+
+    // Un clic sélectionne tout de suite la section visée, le temps du défilement
+    liens.addEventListener('click', e => {
+        const a = e.target.closest('a');
+        if (!a) return;
+        activer(a.getAttribute('href').slice(1));
+        verrou = true;
+        window.navVerrou = true;
+        window.navCible = a.getAttribute('href').slice(1);
+        if (window.majReveal) window.majReveal();
+        clearTimeout(minuteur);
+        minuteur = setTimeout(() => { verrou = false; window.navVerrou = false; majActif(); if (window.majReveal) window.majReveal(); }, 1000);
+    });
+    nav.querySelector('.nav-logo').addEventListener('click', () => activer('accueil'));
+
+    addEventListener('scroll', () => {
+        if (verrou) {
+            clearTimeout(minuteur);
+            minuteur = setTimeout(() => { verrou = false; window.navVerrou = false; majActif(); if (window.majReveal) window.majReveal(); }, 150);
+        } else {
+            majActif();
+        }
+    }, { passive: true });
+    majActif();
+})();
+
+// Apparition douce : l'animation d'une section se lance quand on arrive dessus
+(function () {
+    const groupes = [
+        ['.accueil', ['.texte', '.texte2', '.boutons', '.texte3']],
+        ['.apropos', ['.titreapropos h2', '.titreapropos h3', '.descriptionapropos p']],
+        ['.competences', ['h2', '.competences-sous', '.deck-zone']],
+        ['.projets', ['h2', '.dossier']],
+        ['.contact', ['h2', '.ticket-zone']]
+    ];
+    let premierChargement = true;
+    setTimeout(() => { premierChargement = false; }, 2600);
+
+    const etat = groupes.map(([selSection, selItems]) => {
+        const section = document.querySelector(selSection);
+        const items = selItems.flatMap(s => [...section.querySelectorAll(s)]);
+        items.forEach(el => el.classList.add('reveal'));
+        return { section, items, joue: false };
+    });
+
+    function jouer(g) {
+        // au tout premier chargement, on attend la fin de l'écran d'intro
+        const attente = premierChargement ? 1.9 : 0;
+        g.items.forEach((el, i) => {
+            el.style.transition = 'none';
+            el.classList.remove('visible');
+            void el.offsetWidth;
+            el.style.transition = '';
+            el.style.transitionDelay = (attente + 0.045 * i) + 's';
+            el.classList.add('visible');
+        });
+    }
+
+    function cacher(g) {
+        g.items.forEach(el => {
+            el.style.transitionDelay = '0s';
+            el.classList.remove('visible');
+        });
+    }
+
+    // Une section est "arrivée" quand elle occupe au moins 35 % de la hauteur de l'écran
+    function maj() {
+        const vh = innerHeight;
+        etat.forEach(g => {
+            const r = g.section.getBoundingClientRect();
+            const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+            // pendant un clic dans la barre, seule la section visée peut démarrer
+            const autorise = !window.navVerrou || g.section.id === window.navCible;
+            if (visible <= 0) {
+                if (g.joue) { cacher(g); g.joue = false; }
+            } else if (!g.joue && autorise && visible >= Math.min(vh * 0.12, r.height * 0.5)) {
+                // se lance dès que la section commence à entrer à l'écran
+                jouer(g);
+                g.joue = true;
+            }
+        });
+    }
+    window.majReveal = maj;
+
+    let attend = false;
+    addEventListener('scroll', () => {
+        if (attend) return;
+        attend = true;
+        requestAnimationFrame(() => { attend = false; maj(); });
+    }, { passive: true });
+    addEventListener('resize', maj);
+    maj();
+})();
+
+// Contact : carte qui s'incline, reflet holographique et curseur rond
+(function () {
+    const section = document.querySelector('.contact');
+    const zone = section.querySelector('.ticket-zone');
+    const ticket = document.getElementById('ticket');
+    const curseur = document.querySelector('.curseur-contact');
+    const sourisFine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    let cx = 0, cy = 0;          // inclinaison actuelle (-1 à 1)
+    let tx = 0, ty = 0;          // inclinaison visée
+    let actif = false;           // la souris ou le doigt est sur la section
+    let sx = -100, sy = -100;    // position du curseur rond
+    let mx = -100, my = -100;
+    let visible = false;
+
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(section);
+
+    section.addEventListener('pointermove', e => {
+        const r = ticket.getBoundingClientRect();
+        const px = (e.clientX - (r.left + r.width / 2)) / (r.width * 0.9);
+        const py = (e.clientY - (r.top + r.height / 2)) / (r.height * 0.9);
+        tx = Math.max(-1, Math.min(1, px));
+        ty = Math.max(-1, Math.min(1, py));
+        actif = true;
+        if (e.pointerType === 'mouse' && sourisFine) {
+            // le curseur rond n'apparaît que sur la carte elle-même
+            if (ticket.contains(e.target)) {
+                mx = e.clientX; my = e.clientY;
+                if (!section.classList.contains('curseur-on')) { sx = mx; sy = my; }
+                section.classList.add('curseur-on');
+            } else {
+                section.classList.remove('curseur-on');
+            }
+        }
+    });
+
+    function sortie() {
+        actif = false;
+        section.classList.remove('curseur-on');
+    }
+    section.addEventListener('pointerleave', sortie);
+    ticket.addEventListener('pointerleave', () => section.classList.remove('curseur-on'));
+    section.addEventListener('pointercancel', sortie);
+
+    function boucle(now) {
+        if (visible) {
+            if (!actif) {                       // petit balancement quand personne ne touche
+                tx = Math.sin(now / 1800) * 0.35;
+                ty = Math.cos(now / 2300) * 0.2;
+            }
+            cx += (tx - cx) * 0.08;
+            cy += (ty - cy) * 0.08;
+            ticket.style.transform = `rotateX(${-cy * 10}deg) rotateY(${cx * 12}deg)`;
+            ticket.style.setProperty('--fx', (0.5 + cx * 0.5).toFixed(3));
+            ticket.style.setProperty('--gx', (50 + cx * 50).toFixed(1) + '%');
+            ticket.style.setProperty('--gy', (50 + cy * 50).toFixed(1) + '%');
+
+            sx += (mx - sx) * 0.25;
+            sy += (my - sy) * 0.25;
+            curseur.style.transform = `translate(${sx}px, ${sy}px) translate(-50%, -50%)`;
+        }
+        requestAnimationFrame(boucle);
+    }
+    requestAnimationFrame(boucle);
+})();
+
+// Projets : ouverture des dossiers au clavier et au toucher
+(function () {
+    const sansSouris = matchMedia('(hover: none)');
+    document.querySelectorAll('.dossier').forEach(d => {
+        d.addEventListener('click', () => { if (sansSouris.matches) d.classList.toggle('ouvert'); });
+        d.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); d.classList.toggle('ouvert'); }
+        });
+    });
+})();
+</script>
 
 </body>
 </html>
