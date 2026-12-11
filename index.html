@@ -122,40 +122,70 @@
     <h2>Projets</h2>
 
     <div class="dossiers">
-        <div class="dossier" tabindex="0" role="button" aria-label="Projet 01, à venir. Ouvrir le dossier">
+        <div class="dossier" tabindex="0" role="button" aria-label="Projet 01, à venir. Ouvrir le projet"
+             data-num="Projet 01" data-titre="Titre à venir"
+             data-desc="La description de ce projet sera ajoutée bientôt."
+             data-techs="" data-lien="" data-image="">
             <div class="dossier-scene">
+                <div class="dossier-ombre"></div>
                 <div class="dossier-fond"></div>
                 <div class="pcarte c1"><i class="p-img"></i><b></b><b class="court"></b></div>
                 <div class="pcarte c2"><b class="titre"></b><b></b><b></b><b class="court"></b><i class="barre"></i></div>
                 <div class="pcarte c3"><i class="rond"></i><i class="barre"></i></div>
                 <div class="dossier-devant"></div>
             </div>
-            <h3>Projet 01</h3>
-            <p>À venir</p>
+            <div class="dossier-legende">
+                <span class="dossier-num">01</span>
+                <div class="dossier-noms">
+                    <h3>Projet 01</h3>
+                    <p>À venir</p>
+                </div>
+                <span class="dossier-fleche" aria-hidden="true">↗</span>
+            </div>
         </div>
 
-        <div class="dossier" tabindex="0" role="button" aria-label="Projet 02, à venir. Ouvrir le dossier">
+        <div class="dossier" tabindex="0" role="button" aria-label="Projet 02, à venir. Ouvrir le projet"
+             data-num="Projet 02" data-titre="Titre à venir"
+             data-desc="La description de ce projet sera ajoutée bientôt."
+             data-techs="" data-lien="" data-image="">
             <div class="dossier-scene">
+                <div class="dossier-ombre"></div>
                 <div class="dossier-fond"></div>
                 <div class="pcarte c1"><i class="p-img"></i><b></b><b class="court"></b></div>
                 <div class="pcarte c2"><b class="titre"></b><b></b><b></b><b class="court"></b><i class="barre"></i></div>
                 <div class="pcarte c3"><i class="rond"></i><i class="barre"></i></div>
                 <div class="dossier-devant"></div>
             </div>
-            <h3>Projet 02</h3>
-            <p>À venir</p>
+            <div class="dossier-legende">
+                <span class="dossier-num">02</span>
+                <div class="dossier-noms">
+                    <h3>Projet 02</h3>
+                    <p>À venir</p>
+                </div>
+                <span class="dossier-fleche" aria-hidden="true">↗</span>
+            </div>
         </div>
 
-        <div class="dossier" tabindex="0" role="button" aria-label="Projet 03, à venir. Ouvrir le dossier">
+        <div class="dossier" tabindex="0" role="button" aria-label="Projet 03, à venir. Ouvrir le projet"
+             data-num="Projet 03" data-titre="Titre à venir"
+             data-desc="La description de ce projet sera ajoutée bientôt."
+             data-techs="" data-lien="" data-image="">
             <div class="dossier-scene">
+                <div class="dossier-ombre"></div>
                 <div class="dossier-fond"></div>
                 <div class="pcarte c1"><i class="p-img"></i><b></b><b class="court"></b></div>
                 <div class="pcarte c2"><b class="titre"></b><b></b><b></b><b class="court"></b><i class="barre"></i></div>
                 <div class="pcarte c3"><i class="rond"></i><i class="barre"></i></div>
                 <div class="dossier-devant"></div>
             </div>
-            <h3>Projet 03</h3>
-            <p>À venir</p>
+            <div class="dossier-legende">
+                <span class="dossier-num">03</span>
+                <div class="dossier-noms">
+                    <h3>Projet 03</h3>
+                    <p>À venir</p>
+                </div>
+                <span class="dossier-fleche" aria-hidden="true">↗</span>
+            </div>
         </div>
     </div>
 </section>
@@ -194,7 +224,7 @@
                         <g class="sceau-texte">
                             <text font-size="9"><textPath href="#cercle-sceau" textLength="236" lengthAdjust="spacing">CONTACT · PORTFOLIO · WENSLEY · </textPath></text>
                         </g>
-                        <text x="50" y="62" text-anchor="middle" font-size="30">★</text>
+                        <image href="logo.png" x="33" y="33" width="34" height="34" opacity="0.7"/>
                     </svg>
                 </div>
             </div>
@@ -209,6 +239,21 @@
 
 </section>
 
+
+<div class="projet-modal" id="projetModal" role="dialog" aria-modal="true" aria-labelledby="pm-titre" hidden>
+    <div class="projet-fond" data-fermer></div>
+    <div class="projet-panneau">
+        <button class="projet-fermer" type="button" aria-label="Fermer" data-fermer>×</button>
+        <div class="projet-visuel" id="pm-visuel"><span>Aperçu à venir</span></div>
+        <div class="projet-texte">
+            <small id="pm-num"></small>
+            <h3 id="pm-titre"></h3>
+            <p id="pm-desc"></p>
+            <ul class="projet-techs" id="pm-techs"></ul>
+            <a class="projet-lien" id="pm-lien">Lien à venir</a>
+        </div>
+    </div>
+</div>
 
 <script>
 const deck = document.getElementById('deck');
@@ -523,14 +568,88 @@ placer();
     requestAnimationFrame(boucle);
 })();
 
-// Projets : ouverture des dossiers au clavier et au toucher
+// Projets : un clic sur un dossier ouvre la fiche du projet
 (function () {
-    const sansSouris = matchMedia('(hover: none)');
-    document.querySelectorAll('.dossier').forEach(d => {
-        d.addEventListener('click', () => { if (sansSouris.matches) d.classList.toggle('ouvert'); });
-        d.addEventListener('keydown', e => {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); d.classList.toggle('ouvert'); }
+    const modal = document.getElementById('projetModal');
+    const fermerBtn = modal.querySelector('.projet-fermer');
+    const lien = document.getElementById('pm-lien');
+    const techs = document.getElementById('pm-techs');
+    const visuel = document.getElementById('pm-visuel');
+    let ouvreur = null;
+    let minuteur;
+
+    function ouvrir(d) {
+        ouvreur = d;
+        document.getElementById('pm-num').textContent = d.dataset.num || '';
+        document.getElementById('pm-titre').textContent = d.dataset.titre || 'Titre à venir';
+        document.getElementById('pm-desc').textContent = d.dataset.desc || '';
+
+        techs.innerHTML = '';
+        (d.dataset.techs || '').split(',').map(t => t.trim()).filter(Boolean).forEach(t => {
+            const li = document.createElement('li');
+            li.textContent = t;
+            techs.appendChild(li);
         });
+        techs.hidden = !techs.children.length;
+
+        if (d.dataset.lien) {
+            lien.href = d.dataset.lien;
+            lien.target = '_blank';
+            lien.rel = 'noopener';
+            lien.removeAttribute('aria-disabled');
+            lien.textContent = 'Voir le projet ↗';
+        } else {
+            lien.removeAttribute('href');
+            lien.removeAttribute('target');
+            lien.setAttribute('aria-disabled', 'true');
+            lien.textContent = 'Lien à venir';
+        }
+
+        if (d.dataset.image) {
+            visuel.style.backgroundImage = 'url("' + d.dataset.image + '")';
+            visuel.classList.add('avec-image');
+        } else {
+            visuel.style.backgroundImage = '';
+            visuel.classList.remove('avec-image');
+        }
+
+        clearTimeout(minuteur);
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        d.classList.add('ouvert');
+        requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('visible')));
+        fermerBtn.focus();
+    }
+
+    function fermer() {
+        if (modal.hidden) return;
+        modal.classList.remove('visible');
+        document.body.style.overflow = '';
+        if (ouvreur) {
+            ouvreur.classList.remove('ouvert');
+            ouvreur.focus({ preventScroll: true });
+        }
+        minuteur = setTimeout(() => { modal.hidden = true; }, 250);
+    }
+
+    document.querySelectorAll('.dossier').forEach(d => {
+        d.addEventListener('click', () => ouvrir(d));
+        d.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(d); }
+        });
+    });
+
+    modal.addEventListener('click', e => { if (e.target.closest('[data-fermer]')) fermer(); });
+
+    document.addEventListener('keydown', e => {
+        if (modal.hidden) return;
+        if (e.key === 'Escape') { fermer(); return; }
+        if (e.key === 'Tab') {            // le focus reste dans la fenêtre
+            const focusables = [fermerBtn, ...(lien.hasAttribute('href') ? [lien] : [])];
+            const premier = focusables[0], dernier = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus(); }
+            else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
+        }
     });
 })();
 </script>
